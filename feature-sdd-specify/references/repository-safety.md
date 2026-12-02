@@ -1,0 +1,7 @@
+# Repository and execution safety
+
+Before any writes inspect Git status, current branch, existing specs and installed scripts. Never discard changes, reset, clean, force checkout, delete branches, commit, push or merge without explicit approval. Do not switch away from uncommitted work or overwrite existing specs without explicit approval. Do not modify source requirements or constitution.
+
+Prefer an installed workflow that safely preserves all selected specs together in the final working tree. Inspect branch-creation and numbering behavior before invoking scripts; use only supported options. If the workflow requires separate feature branches, use a safe supported approach only when it preserves existing work and does not require unauthorized commits or merges. Otherwise block affected operations and ask for an integration decision. Do not bypass repository policy or pretend branch-specific outputs coexist. Record exact paths, branch names and integration status for each output; verify file existence in the actual location. Preserve unrelated work and report any branch changes.
+
+Existing spec: inspect and report differences, status ALREADY_EXISTS; do not overwrite without explicit approval. Existing checklist/report entries must not be erased; update authorized scope only. If a report itself is protected or conflicts with unrelated changes, report blocker. On rerun verify actual files and reconcile progress. Never claim native command execution when using an equivalent workflow.

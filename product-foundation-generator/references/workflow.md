@@ -1,0 +1,8 @@
+# Discovery and execution workflow
+1. Resolve repository root and input sources; inventory existing documents, approvals, Git changes and installed Spec Kit capabilities. If no Spec Kit installation exists, draft portable documents and flag initialization as a prerequisite to native constitution execution.
+2. Record evidence with source path/section or user statement. Use stable IDs OBJ-001, CAP-001, Q-001, ADR-001 (adapt existing conventions). Never renumber existing records.
+3. Consolidate questions by business value, users, scope, security/privacy, constraints, operational ownership and roadmap dependencies. Ask only material questions not answered by evidence. For each question record impact, affected lots, options, recommendation and decision owner if known. Unknown owners remain TBD.
+4. Draft vision and glossary, then capability map and roadmap, then architecture/security/ADRs and constitution. Iterate for consistency. Avoid speculative requirements for later lots.
+5. In REVIEW mode compare existing baseline with requested changes; identify impact on approved constitution, roadmap, lots and specs. Write proposals rather than overwrite approved content. Apply only authorized changes. On rerun reuse IDs and preserve answered questions and unrelated report entries.
+6. Run quality checklist and write report. If answers are pending, leave affected decisions open and identify safe independent work. Approval is separate from document generation.
+7. Handoff: after product baseline approval, invoke lot-foundation-generator for a selected lot using vision, constitution, roadmap, glossary, architecture, security and ADRs. Do not invoke it automatically.
