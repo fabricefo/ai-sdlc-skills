@@ -1,0 +1,5 @@
+# GitLab integration
+
+Tasks remain design authority; GitLab owns assignment and operational progress. Default granularity WORK_PACKAGE; TASK and FEATURE are alternatives. Discover edition, version, API permissions and project identity before writes. Map lot to milestone and feature to parent issue or supported work item. Fall back to ordinary issue links or explicit dependency metadata when advanced capabilities are unavailable.
+
+DRY_RUN is default; PUBLISH and RECONCILE require explicit approval of the diff. STATUS and AUDIT are read-only. Publish only analyzed, approved work. Use stable project + work package marker and persisted mapping to detect duplicates, including after interrupted requests; serialize writes per project and reconcile ambiguous results before retry. Preserve human-owned fields and comments; update only managed fields. Never delete or close issues automatically on source removal; report drift. No credentials in files or logs. Validate issue links, report partial failures and exact remote IDs. No live API is bundled.

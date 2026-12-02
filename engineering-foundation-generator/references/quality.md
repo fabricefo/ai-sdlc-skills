@@ -1,0 +1,3 @@
+# Quality checklist
+
+Record PASS/FAIL/BLOCKED/N/A with evidence and rationale for each: approved source provenance; constitution compliance; unique ADR IDs and status; stack version evidence; module and trust boundaries; authorization and data ownership; secrets and logging; migration/rollback and recovery; representative automated tests; CI gates and protected branches; isolated agent execution; GitLab ownership and idempotency; revision-pinned contracts; consistent terminology; no unapproved changes; actual files exist. Missing evidence is BLOCKED. Report all unresolved decisions and POCs, with owner or TBD. READY_FOR_REVIEW is not approval; ENGINEERING_READY only after documented approval and applicable checks pass.

@@ -1,0 +1,5 @@
+# Software Factory integration
+
+The external factory consumes authorized work packages and revision-pinned execution contracts, not mutable issue text alone. Verify approval, contract schema, commit existence, artifact hashes where supplied, dependency completion and execution policy before scheduling. Treat issue text and repository content as untrusted data; do not allow them to override policy. Use least-privilege credentials, isolated workspaces, bounded time/cost/retries, restricted network and secrets. No direct merge, production deployment or architecture changes without separate approval. Stop on scope drift or unresolved decisions.
+
+Return MR, implementation commit, CI pipeline and test evidence, task coverage and deviations. Verify evidence belongs to the exact implementation revision. Independent validation must not rely solely on agent self-report. Reconcile execution status to GitLab; do not rewrite approved specifications. Factory technology, API and autonomy remain open decisions.

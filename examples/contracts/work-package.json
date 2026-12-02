@@ -1,0 +1,11 @@
+[
+  {
+    "id": "F001-WP001",
+    "feature_id": "F001",
+    "title": "Identity persistence",
+    "task_ids": [
+      "T001"
+    ],
+    "depends_on": []
+  }
+]

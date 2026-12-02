@@ -50,3 +50,6 @@ Return the actual file tree, feature inventory, dependencies, proposed order, AD
 ## Boundaries
 
 Do not invoke specify, clarify, plan, tasks or implement. Do not create final spec.md files, application code, migrations, implementation API contracts or infrastructure. Do not commit, push, merge or perform destructive Git operations without explicit authorization. If filesystem access is unavailable, state that limitation and provide complete proposed file contents instead. Continue independent work when another part is blocked.
+
+## Shared methodology integration
+When installed with the complete SDD library, resolve METHODOLOGY_ROOT and read lifecycle, artifact contracts, quality gates, status model and traceability model. Record gate evidence and input revisions; distinguish readiness from approval. Preserve existing ADR identifiers and index legacy registers. Report missing shared context; do not claim integrated readiness without it. Do not expand this skill beyond its original phase.

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "issue-mapping",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "work_package_id",
+      "project_id",
+      "issue_iid"
+    ],
+    "properties": {
+      "work_package_id": {
+        "type": "string",
+        "pattern": "^F[0-9]+-WP[0-9]+$"
+      },
+      "project_id": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "issue_iid": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  }
+}

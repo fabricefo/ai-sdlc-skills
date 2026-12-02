@@ -50,3 +50,6 @@ Produce `spec.md` and `checklists/requirements.md` per selected eligible feature
 ## 9. Execution constraints
 
 Execute the complete selected scope, not merely a proposal. Process eligible features sequentially in dependency order; continue independent features when another is blocked. Write generated documentation in English. Do not run `/speckit.plan`, `/speckit.tasks`, `/speckit.analyze` or `/speckit.implement`. Do not generate application code, migrations, implementation API contracts or deployment infrastructure. Verify actual files and checks before claiming success. If filesystem access is unavailable, report the limitation and provide proposed contents only. Start with repository discovery and finish with actual paths, statuses, blockers, assumptions and next human decisions.
+
+## Shared methodology integration
+When installed with the complete SDD library, resolve METHODOLOGY_ROOT and read lifecycle, artifact contracts, quality gates, status model and traceability model. Record gate evidence and input revisions; distinguish readiness from approval. Preserve existing ADR identifiers and index legacy registers. Report missing shared context; do not claim integrated readiness without it. Do not expand this skill beyond its original phase.

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "work_package_id": "F001-WP001",
+  "repository": "example/ai-platform",
+  "revision": "0000000000000000000000000000000000000000",
+  "artifact_paths": [
+    "specs/001-authentication/spec.md",
+    "specs/001-authentication/plan.md",
+    "specs/001-authentication/tasks.md",
+    ".specify/memory/constitution.md"
+  ],
+  "task_ids": [
+    "T001"
+  ],
+  "adr_ids": [
+    "ADR-0009"
+  ],
+  "depends_on": [],
+  "approval_ref": "EXAMPLE-NOT-APPROVED",
+  "execution": {
+    "isolated_workspace": true,
+    "allow_direct_merge": false,
+    "allow_production_deployment": false,
+    "allow_architecture_changes": false,
+    "max_attempts": 2,
+    "timeout_minutes": 30
+  },
+  "quality_gates": [
+    "build",
+    "tests"
+  ],
+  "expected_outputs": [
+    "merge-request",
+    "test-evidence"
+  ]
+}

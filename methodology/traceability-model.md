@@ -1,0 +1,3 @@
+# Traceability model
+
+Use stable OBJ, CAP, LOT, F, FR, ADR and task identifiers. Task IDs are feature-local; qualify as F001:T001. Work package IDs are globally unique within a project (F001-WP001). Map source feature ID to actual Spec Kit path. Record objective → capability → lot → feature → requirement → acceptance scenario → task → work package → GitLab project/IID → MR/commit → test evidence. Many-to-many links are permitted; each required requirement must have acceptance and task coverage or approved deferral. No fabricated links. Record source revision, evidence revision and coverage gaps. Preserve retired IDs and do not silently reuse them.

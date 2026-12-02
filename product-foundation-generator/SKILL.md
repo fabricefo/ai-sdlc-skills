@@ -32,3 +32,6 @@ Apply [quality checklist](references/quality-checklist.md). Validate actual file
 
 ## 9. Stop boundary
 Do not execute /speckit.specify, /speckit.plan, /speckit.tasks or /speckit.implement. Do not generate feature specs, detailed lot requirements, application code, API contracts, migrations or infrastructure. Return actual paths, decisions, open questions, validation evidence and recommended next step. Do not claim execution or approval without evidence.
+
+## Shared methodology integration
+When installed with the complete SDD library, resolve METHODOLOGY_ROOT and read lifecycle, artifact contracts, quality gates, status model and traceability model. Record gate evidence and input revisions; distinguish readiness from approval. Preserve existing ADR identifiers and index legacy registers. Report missing shared context; do not claim integrated readiness without it. Do not expand this skill beyond its original phase.

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "work-package",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "feature_id",
+      "title",
+      "task_ids",
+      "depends_on"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^F[0-9]+-WP[0-9]+$"
+      },
+      "feature_id": {
+        "type": "string",
+        "pattern": "^F[0-9]+$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "task_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true,
+        "minItems": 1
+      },
+      "depends_on": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^F[0-9]+-WP[0-9]+$"
+        },
+        "uniqueItems": true
+      }
+    }
+  }
+}
