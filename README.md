@@ -1,74 +1,74 @@
-# SDD Skills — Du produit aux spécifications fonctionnelles
+# SDD Skills — From Product Vision to Functional Specifications
 
-Une bibliothèque de trois Agent Skills complémentaires pour structurer un projet logiciel selon une démarche **Specification-Driven Development (SDD)**, en s'appuyant sur [GitHub Spec Kit](https://github.com/github/spec-kit).
+A library of three complementary Agent Skills for structuring software projects using **Specification-Driven Development (SDD)**, built around [GitHub Spec Kit](https://github.com/github/spec-kit).
 
-L'objectif est de transformer une idée métier en spécifications fonctionnelles indépendantes, traçables et prêtes pour la conception technique, avec des validations humaines entre les niveaux. Les Skills sont génériques ; l'exemple ci-dessous utilise une plateforme IA d'entreprise.
+The goal is to turn a business idea into independent, traceable functional specifications ready for technical planning, with human approval between levels. The skills are generic; the example below uses an enterprise AI platform.
 
-## 1. Les trois Skills
+## 1. The Three Skills
 
-| Skill | Niveau | Entrée | Sortie principale |
+| Skill | Level | Input | Main Output |
 |---|---|---|---|
-| [product-foundation-generator](product-foundation-generator/SKILL.md) | Product | Vision initiale, contraintes, objectifs | Vision, Constitution candidate, roadmap, architecture globale |
-| [lot-foundation-generator](lot-foundation-generator/SKILL.md) | Lot | Description d'un lot de la roadmap | Exigences du lot, architecture logique, ADR, inputs des features |
-| [feature-sdd-specify](feature-sdd-specify/SKILL.md) (v2.0) | Feature | Inputs d'un lot ou d'une feature | `spec.md`, checklists, clarifications et rapports |
+| [product-foundation-generator](product-foundation-generator/SKILL.md) | Product | Initial vision, constraints, objectives | Vision, candidate constitution, roadmap, overall architecture |
+| [lot-foundation-generator](lot-foundation-generator/SKILL.md) | Lot | Description of a roadmap lot (delivery increment) | Lot requirements, logical architecture, ADRs, feature inputs |
+| [feature-sdd-specify](feature-sdd-specify/SKILL.md) (v2.0) | Feature | Inputs for a lot or a feature | `spec.md`, checklists, clarifications and reports |
 
-Chaque Skill est déclaratif : `SKILL.md` contient les instructions et `references/` les ressources détaillées. Aucun script supplémentaire n'est embarqué.
+Each skill is declarative: `SKILL.md` contains the instructions and `references/` contains detailed resources. No additional scripts are bundled.
 
 ```mermaid
 flowchart TD
-    A[Idée produit] --> P[Product Foundation Generator]
-    P --> V[Vision · Constitution candidate · Roadmap]
-    V --> G{Validation humaine}
-    G -->|Corrections| P
-    G -->|Approbation et ratification| L[Lot Foundation Generator]
-    L --> I[Exigences · ADR · Inputs des features]
-    I --> H{Validation du lot}
-    H -->|Corrections| L
-    H -->|Périmètre validé| S[Feature SDD Specify]
-    S --> F[Specs · Checklists · Rapports]
-    F --> Q{Exigences suffisamment complètes ?}
+    A[Product Idea] --> P[Product Foundation Generator]
+    P --> V[Vision · Candidate Constitution · Roadmap]
+    V --> G{Human Approval}
+    G -->|Revisions| P
+    G -->|Approval and Ratification| L[Lot Foundation Generator]
+    L --> I[Requirements · ADRs · Feature Inputs]
+    I --> H{Lot Approval}
+    H -->|Revisions| L
+    H -->|Scope Approved| S[Feature SDD Specify]
+    S --> F[Specs · Checklists · Reports]
+    F --> Q{Requirements Sufficiently Complete?}
     Q -->|Clarifications| S
-    Q -->|READY_FOR_PLAN et revue humaine| T[Conception technique]
-    T -.-> U[Tâches · Implémentation · Validation]
+    Q -->|READY_FOR_PLAN and Human Review| T[Technical Planning]
+    T -.-> U[Tasks · Implementation · Validation]
     classDef future stroke-dasharray: 5 5;
     class T,U future;
 ```
 
-La conception technique et les étapes suivantes sont **hors périmètre** de cette bibliothèque. Les niveaux Product et Lot et l'orchestration batch sont des extensions méthodologiques, pas des commandes natives de Spec Kit.
+Technical planning and subsequent stages are **outside the scope** of this library. The Product and Lot levels and batch orchestration are methodological extensions, not native Spec Kit commands.
 
 ## 2. Installation
 
-Prérequis : un repository de projet, un agent de développement capable de lire et écrire des fichiers et de charger des Agent Skills, et une installation de Spec Kit compatible avec cet agent. Suivre la documentation officielle de Spec Kit pour l'initialisation et vérifier les commandes réellement disponibles. Les Skills ne remplacent pas cette installation.
+Prerequisites: a project repository, a development agent that can read and write files and load Agent Skills, and a Spec Kit installation compatible with that agent. Follow the official Spec Kit documentation to initialize the project and verify which commands are available. The skills do not replace this installation.
 
-Copier les trois répertoires complets dans le dossier de Skills reconnu par l'agent. Par exemple, depuis le dossier contenant ce README et les trois Skills :
+Copy all three complete directories into the skills directory recognized by your agent. For example, from the directory containing this README and the three skills:
 
 ```bash
-# Remplacer le chemin par celui du projet.
+# Replace the path with your project directory.
 PROJECT=/path/to/project
 mkdir -p "$PROJECT/.agents/skills"
 cp -R product-foundation-generator lot-foundation-generator feature-sdd-specify "$PROJECT/.agents/skills/"
 ```
 
-Utiliser `.agents/skills/` seulement si l'agent reconnaît cette convention ; pour Claude Code, le chemin projet est généralement `.claude/skills/`. Vérifier la découverte des trois Skills avant de démarrer. Ne pas écraser une installation personnalisée sans revue.
+Use `.agents/skills/` only if your agent recognizes this convention; for Claude Code, the project-level path is generally `.claude/skills/`. Verify that all three skills are discovered before starting. Do not overwrite a customized installation without review.
 
 ```text
 project/
-├── .agents/skills/                 # Exemple de convention
+├── .agents/skills/                 # Example convention
 │   ├── product-foundation-generator/
 │   ├── lot-foundation-generator/
 │   └── feature-sdd-specify/
-├── .specify/                       # Installation Spec Kit
-├── docs/                           # Référentiel produit et lots
-└── specs/                          # Spécifications individuelles
+├── .specify/                       # Spec Kit installation
+├── docs/                           # Product and lot documentation
+└── specs/                          # Individual specifications
 ```
 
-## 3. Tutoriel : plateforme IA d'entreprise
+## 3. Tutorial: Enterprise AI Platform
 
-Exécuter les prompts suivants dans l'agent, depuis la racine du même repository. Les prompts et les livrables sont en anglais, conformément aux conventions des Skills. Ne passer à l'étape suivante qu'après revue des fichiers et résolution des blocages pertinents.
+Run the following prompts in your agent from the root of the same repository. Prompts and deliverables are in English, in accordance with the skills' conventions. Proceed to the next step only after reviewing the files and resolving relevant blockers.
 
-### Étape 1 — Initialiser le produit
+### Step 1 — Initialize the Product
 
-Utiliser `product-foundation-generator` en mode INIT (REVIEW si un référentiel existe déjà).
+Use `product-foundation-generator` in INIT mode (REVIEW if a product foundation already exists).
 
 ```text
 Use the product-foundation-generator skill.
@@ -95,9 +95,9 @@ TECHNICAL_CONSTRAINTS:
 Generate the product foundation and candidate constitution. Keep unapproved decisions explicit. Stop before lot decomposition.
 ```
 
-Résultats attendus : `docs/product-vision.md`, `docs/product-roadmap.md`, `docs/domain-glossary.md`, architecture et sécurité globales, registre ADR, `docs/speckit-inputs/constitution-input.md`, Constitution candidate et rapport dans `docs/product-foundation/`.
+Expected outputs: `docs/product-vision.md`, `docs/product-roadmap.md`, `docs/domain-glossary.md`, overall architecture and security documentation, ADR register, `docs/speckit-inputs/constitution-input.md`, candidate constitution and report in `docs/product-foundation/`.
 
-**Validation humaine :** examiner vision, roadmap, contraintes et questions ouvertes. Approuver explicitement le contenu de la Constitution avant sa ratification. Exemple de reprise, uniquement après revue effective :
+**Human Approval:** Review the vision, roadmap, constraints and open questions. Explicitly approve the constitution before ratification. Example of resuming the workflow, only after an actual review:
 
 ```text
 Use the product-foundation-generator skill.
@@ -108,9 +108,9 @@ APPROVED_ANSWERS: [Insert actual approved decisions and exact candidate revision
 Ratify only the explicitly approved constitution using the installed Spec Kit constitution workflow. Verify the resulting .specify/memory/constitution.md and report remaining blockers.
 ```
 
-Ne pas envoyer ce prompt avec le placeholder non renseigné. Une Constitution candidate n'est pas une Constitution ratifiée.
+Do not submit this prompt with the placeholder unfilled. A candidate constitution is not a ratified constitution.
 
-### Étape 2 — Cadrer le lot 01
+### Step 2 — Define the Foundation for Lot 01
 
 ```text
 Use the lot-foundation-generator skill.
@@ -130,9 +130,9 @@ Agent execution, MCP, tools, skills, RAG, attachments, multimodal chat, agent bu
 Generate the complete lot documentation and independent feature inputs. Do not execute speckit.specify.
 ```
 
-Résultats : exigences et architecture du lot, ADR, inputs `docs/speckit-inputs/lot-01/*.md`, rapport `docs/specification-reports/lot-01/foundation-generation-report.md`.
+Outputs: lot requirements and architecture, ADRs, inputs in `docs/speckit-inputs/lot-01/*.md`, and report `docs/specification-reports/lot-01/foundation-generation-report.md`.
 
-**Validation humaine :** vérifier couverture, découpage vertical, dépendances, identifiants, décisions proposées et clarifications. Le découpage historique du projet est illustré ci-dessous ; une nouvelle génération peut produire un autre découpage. Ne pas renuméroter les features existantes.
+**Human Approval:** Review coverage, vertical feature slices, dependencies, identifiers, proposed decisions and clarifications. The original project breakdown is shown below; a new generation may produce a different breakdown. Do not renumber existing features.
 
 | ID | Feature |
 |---|---|
@@ -147,9 +147,9 @@ Résultats : exigences et architecture du lot, ADR, inputs `docs/speckit-inputs/
 | F009 | Agent catalog |
 | F010 | Audit and integration status |
 
-### Étape 3 — Générer les spécifications du lot
+### Step 3 — Generate the Lot Specifications
 
-Après validation de l'inventaire, utiliser `feature-sdd-specify` en mode LOT :
+After approving the inventory, use `feature-sdd-specify` in LOT mode:
 
 ```text
 Use the feature-sdd-specify skill.
@@ -160,9 +160,9 @@ EXPECTED_COUNT: 10
 Generate all independent functional specifications using the installed GitHub Spec Kit workflow. Process in dependency order, generate requirements checklists and consolidated reports, and record unresolved clarifications. Stop before technical planning.
 ```
 
-Les assertions EXPECTED_SCOPE et EXPECTED_COUNT correspondent à l'inventaire historique ci-dessus ; les adapter à l'inventaire réellement approuvé ou les omettre. Elles ne constituent pas un quota à atteindre.
+The EXPECTED_SCOPE and EXPECTED_COUNT assertions match the original inventory above; adapt them to the actual approved inventory or omit them. They are not quotas to meet.
 
-Alternative : ne spécifier qu'une seule feature, sans générer ses dépendances :
+Alternatively, specify only one feature without generating its dependencies:
 
 ```text
 Use the feature-sdd-specify skill.
@@ -172,7 +172,7 @@ FEATURE_ID: F001
 Generate only the selected functional specification and requirements checklist. Review related features for consistency and update lot reports. Stop before technical planning.
 ```
 
-Pour reprendre après clarification :
+To resume after clarification:
 
 ```text
 Use the feature-sdd-specify skill.
@@ -183,28 +183,28 @@ CLARIFICATION_ANSWERS: [Insert approved answers with clarification IDs.]
 I authorize updating the existing F001 specification only to incorporate these approved answers. Update its checklist and the relevant lot reports. Reassess readiness; do not start planning.
 ```
 
-En mode LOT, les mêmes réponses peuvent être appliquées aux features concernées si l'autorisation de modification les couvre explicitement. Les spécifications approuvées sont préservées par défaut.
+In LOT mode, the same answers can be applied to affected features if the authorization to modify them explicitly covers those features. Approved specifications are preserved by default.
 
-## 4. Chaîne documentaire et traçabilité
+## 4. Documentation Chain and Traceability
 
 ```mermaid
 flowchart LR
-    O[Objectifs métier] --> C[Capacités]
+    O[Business Objectives] --> C[Capabilities]
     C --> L[Lots]
-    L --> R[Exigences du lot]
-    R --> I[Inputs Fxxx]
-    I --> S[Spec individuelle]
-    S --> A[Scénarios et critères de succès]
-    K[Constitution ratifiée] -. contraint .-> R
-    K -. contraint .-> S
-    D[ADR approuvés] -. contraignent .-> S
-    S --> M[Rapports de traçabilité]
+    L --> R[Lot Requirements]
+    R --> I[Feature Inputs Fxxx]
+    I --> S[Individual Specification]
+    S --> A[Scenarios and Success Criteria]
+    K[Ratified Constitution] -. constrains .-> R
+    K -. constrains .-> S
+    D[Approved ADRs] -. constrain .-> S
+    S --> M[Traceability Reports]
 ```
 
 ```text
 project/
 ├── README.md
-├── .specify/memory/constitution.md       # Après ratification
+├── .specify/memory/constitution.md       # After ratification
 ├── docs/
 │   ├── product-vision.md
 │   ├── product-roadmap.md
@@ -223,7 +223,7 @@ project/
 │   ├── requirements/lot-01-mvp.md
 │   ├── speckit-inputs/
 │   │   ├── constitution-input.md
-│   │   └── lot-01/001-authentication.md  # Et autres inputs
+│   │   └── lot-01/001-authentication.md  # And other inputs
 │   └── specification-reports/lot-01/
 │       ├── foundation-generation-report.md
 │       ├── index.md
@@ -232,49 +232,49 @@ project/
 │       ├── clarification-register.md
 │       ├── consistency-report.md
 │       └── generation-report.md
-└── specs/001-authentication/            # Exemple de nom
+└── specs/001-authentication/            # Example directory name
     ├── spec.md
     └── checklists/requirements.md
 ```
 
-Arborescence illustrative, non exhaustive. Les slugs et chemins réels suivent les conventions du projet et de Spec Kit installé ; les identifiants sources restent stables. Les documents d'intégration LiteLLM et d'observabilité, s'ils existent, complètent le contexte.
+This directory tree is illustrative, not exhaustive. Actual slugs and paths follow project conventions and the installed Spec Kit version; source identifiers remain stable. LiteLLM integration and observability documents, when available, provide additional context.
 
-## 5. Contrôles de passage
+## 5. Quality Gates
 
-| Niveau | Statut attendu | Contrôle humain |
+| Level | Expected Status | Human Review |
 |---|---|---|
-| Produit | READY_FOR_REVIEW puis APPROVED | Vision, roadmap, décisions et ratification explicite de la Constitution |
-| Lot | READY_FOR_SPECIFY | Périmètre, couverture, dépendances et questions métier |
-| Feature | READY_FOR_PLAN | Exigences testables, sécurité, traçabilité, checklist et clarifications critiques résolues |
+| Product | READY_FOR_REVIEW then APPROVED | Vision, roadmap, decisions and explicit ratification of the constitution |
+| Lot | READY_FOR_SPECIFY | Scope, coverage, dependencies and business questions |
+| Feature | READY_FOR_PLAN | Testable requirements, security, traceability, checklist and resolved critical clarifications |
 
 ```mermaid
 stateDiagram-v2
     [*] --> GENERATED
-    GENERATED --> NEEDS_CLARIFICATION: Question critique
-    GENERATED --> BLOCKED: Prérequis absent
-    GENERATED --> READY_FOR_PLAN: Contrôles réussis
-    NEEDS_CLARIFICATION --> GENERATED: Réponses approuvées
-    BLOCKED --> GENERATED: Blocage levé
-    READY_FOR_PLAN --> [*]: Revue humaine
+    GENERATED --> NEEDS_CLARIFICATION: Critical question
+    GENERATED --> BLOCKED: Missing prerequisite
+    GENERATED --> READY_FOR_PLAN: Checks passed
+    NEEDS_CLARIFICATION --> GENERATED: Approved answers
+    BLOCKED --> GENERATED: Blocker resolved
+    READY_FOR_PLAN --> [*]: Human review
 ```
 
-Ce diagramme représente les statuts de préparation, pas un moteur d'état implémenté. ALREADY_EXISTS signale une spécification préservée ; cela ne prouve pas sa qualité ni sa préparation. Un statut READY_FOR_PLAN n'est ni une approbation humaine ni une autorisation de lancer la conception.
+This diagram represents readiness statuses, not an implemented state machine. ALREADY_EXISTS indicates a preserved specification; it does not establish its quality or readiness. READY_FOR_PLAN is neither human approval nor authorization to begin technical planning.
 
-## 6. Règles communes et limites
+## 6. Common Rules and Limitations
 
-- La Constitution ratifiée et les décisions approuvées gouvernent les travaux ; les conflits sont signalés.
-- Les hypothèses et propositions restent explicites. Aucun arbitrage critique de sécurité, confidentialité ou périmètre n'est inventé.
-- Les documents existants et changements locaux sont protégés. Pas de commit, push, merge ni opération Git destructive sans autorisation explicite.
-- En batch, vérifier les branches et chemins réels ; ne pas supposer que toutes les specs sont présentes dans le même arbre de travail.
-- Si une commande Spec Kit ne peut pas être invoquée, utiliser son équivalent documenté lorsque possible et signaler la limitation.
-- Les Skills n'exécutent pas la conception, les tâches ou l'implémentation. Ces étapes doivent être déclenchées séparément après validation.
+- The ratified constitution and approved decisions govern the work; conflicts are reported.
+- Assumptions and proposals remain explicit. No critical security, privacy or scope decisions are invented.
+- Existing documents and local changes are protected. No commits, pushes, merges or destructive Git operations without explicit authorization.
+- In batch mode, verify actual branches and paths; do not assume all specifications are present in the same working tree.
+- If a Spec Kit command cannot be invoked, use its documented equivalent where possible and report the limitation.
+- The skills do not perform technical planning, task generation or implementation. These stages must be initiated separately after approval.
 
-Les trois Skills sont des instructions déclaratives, pas un orchestrateur exécutable autonome. Leur comportement dépend de l'agent, de ses permissions et de la version de Spec Kit. Ce tutoriel décrit les résultats attendus ; il n'a pas été exécuté sur un repository réel.
+The three skills are declarative instructions, not a standalone executable orchestrator. Their behavior depends on the agent, its permissions and the Spec Kit version. This tutorial describes expected results; it has not been executed against a real repository.
 
-## 7. Documentation de chaque Skill
+## 7. Individual Skill Documentation
 
-- [Product Foundation Generator — installation et usage](product-foundation-generator/README.md)
-- [Lot Foundation Generator — installation et usage](lot-foundation-generator/README.md)
-- [Feature SDD Specify v2 — installation et usage](feature-sdd-specify/README.md)
+- [Product Foundation Generator — installation and usage](product-foundation-generator/README.md)
+- [Lot Foundation Generator — installation and usage](lot-foundation-generator/README.md)
+- [Feature SDD Specify v2 — installation and usage](feature-sdd-specify/README.md)
 
-**Prochaine étape :** après validation des spécifications, lancer séparément le workflow de conception technique de Spec Kit (`/speckit.plan` si disponible dans l'installation), puis les étapes de delivery appropriées.
+**Next step:** after approving the specifications, separately run the Spec Kit technical planning workflow (`/speckit.plan` if available in your installation), followed by the appropriate delivery stages.
